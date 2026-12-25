@@ -235,9 +235,10 @@ export function createBenarasiSareeTexture(size = 512) {
 }
 
 /**
- * Creates a soft flower petal alpha texture for Pushpa Brishti.
+ * Creates a natural heart-rimmed velvet flower petal texture with delicate botanical
+ * venation and pale claw shading so Pushpa Brishti petals look original and organic.
  */
-export function createPetalTexture(size = 128) {
+export function createPetalTexture(size = 256) {
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -246,19 +247,137 @@ export function createPetalTexture(size = 128) {
   ctx.clearRect(0, 0, size, size);
   ctx.translate(size / 2, size / 2);
 
-  const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, size * 0.44);
-  grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  grad.addColorStop(0.7, 'rgba(255, 240, 240, 0.92)');
-  grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  // Broad natural rose-petal contour (tapered claw bottom, gently notched rounded rim at top)
+  const definePetal = () => {
+    ctx.beginPath();
+    ctx.moveTo(0, size * 0.42);
+    ctx.bezierCurveTo(-size * 0.24, size * 0.34, -size * 0.44, -size * 0.04, -size * 0.34, -size * 0.32);
+    ctx.bezierCurveTo(-size * 0.22, -size * 0.45, -size * 0.05, -size * 0.41, 0, -size * 0.36);
+    ctx.bezierCurveTo(size * 0.05, -size * 0.41, size * 0.22, -size * 0.45, size * 0.34, -size * 0.32);
+    ctx.bezierCurveTo(size * 0.44, -size * 0.04, size * 0.24, size * 0.34, 0, size * 0.42);
+    ctx.closePath();
+  };
 
+  ctx.save();
+  definePetal();
+  ctx.clip();
+
+  // Natural cream-yellowish petal claw blending into rich velvet outer petal body
+  const grad = ctx.createRadialGradient(0, size * 0.35, 4, 0, 0, size * 0.56);
+  grad.addColorStop(0, 'rgba(255, 250, 224, 1)');
+  grad.addColorStop(0.28, 'rgba(255, 245, 245, 0.98)');
+  grad.addColorStop(0.85, 'rgba(235, 225, 228, 0.96)');
+  grad.addColorStop(1, 'rgba(205, 190, 195, 0.94)');
   ctx.fillStyle = grad;
+  ctx.fillRect(-size / 2, -size / 2, size, size);
+
+  // Subtle radiating botanical petal veins
+  ctx.strokeStyle = 'rgba(175, 145, 150, 0.28)';
+  ctx.lineWidth = 1.6;
+  for (let v = -5; v <= 5; v++) {
+    ctx.beginPath();
+    ctx.moveTo(v * 3, size * 0.38);
+    ctx.quadraticCurveTo(v * 14, 0, v * 19, -size * 0.36);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Creates a detailed multi-layered blooming Marigold / Jasmine flower blossom texture
+ * with ruffled concentric petal crowns and a natural golden pollen center.
+ */
+export function createBlossomTexture(size = 256) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+
+  ctx.clearRect(0, 0, size, size);
+
+  const drawPetalRing = (count, outerR, innerR, widthAng, colorOuter, colorInner, phase = 0) => {
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + phase;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(a);
+      const grad = ctx.createLinearGradient(0, -innerR, 0, -outerR);
+      grad.addColorStop(0, colorInner);
+      grad.addColorStop(0.75, colorOuter);
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, -innerR);
+      const hw = outerR * widthAng;
+      ctx.bezierCurveTo(-hw, -outerR * 0.55, -hw * 0.9, -outerR * 0.96, 0, -outerR);
+      ctx.bezierCurveTo(hw * 0.9, -outerR * 0.96, hw, -outerR * 0.55, 0, -innerR);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(130, 95, 65, 0.22)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  drawPetalRing(14, size * 0.45, size * 0.1, 0.28, 'rgba(244, 240, 236, 0.98)', 'rgba(218, 205, 190, 0.95)', 0);
+  drawPetalRing(10, size * 0.31, size * 0.06, 0.34, 'rgba(255, 252, 246, 0.99)', 'rgba(232, 218, 198, 0.96)', 0.25);
+
+  // Textured warm saffron-gold center stamens
+  const centerGrad = ctx.createRadialGradient(cx, cy, 1, cx, cy, size * 0.12);
+  centerGrad.addColorStop(0, '#ffd452');
+  centerGrad.addColorStop(0.65, '#e89c24');
+  centerGrad.addColorStop(1, 'rgba(205, 120, 20, 0)');
+  ctx.fillStyle = centerGrad;
   ctx.beginPath();
-  ctx.moveTo(0, -size * 0.42);
-  ctx.bezierCurveTo(size * 0.36, -size * 0.25, size * 0.38, size * 0.25, 0, size * 0.42);
-  ctx.bezierCurveTo(-size * 0.38, size * 0.25, -size * 0.36, -size * 0.25, 0, -size * 0.42);
+  ctx.arc(cx, cy, size * 0.12, 0, Math.PI * 2);
   ctx.fill();
 
   const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Creates a full-bleed 100% opaque ruffled floral petal texture for 3D spherical
+ * gate blossoms so the sides & backs of flowers never show transparent-black corners.
+ */
+export function createSolidMarigoldTexture(size = 256) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Warm bright petal base covering 100% of canvas (no black/transparent pixels anywhere)
+  ctx.fillStyle = '#fff5e2';
+  ctx.fillRect(0, 0, size, size);
+
+  // Overlapping ruffled petal bands across equirectangular UVs
+  for (let row = 0; row < 10; row++) {
+    const y = (row / 10) * size + 12;
+    const cols = 12;
+    for (let col = 0; col < cols; col++) {
+      const x = ((col + (row % 2) * 0.5) / cols) * size;
+      const g = ctx.createRadialGradient(x, y, 2, x, y, 26);
+      g.addColorStop(0, 'rgba(255, 252, 240, 0.96)');
+      g.addColorStop(0.62, 'rgba(246, 224, 184, 0.72)');
+      g.addColorStop(1, 'rgba(222, 182, 128, 0.35)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, 25, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -275,63 +394,72 @@ export function createPixarEyeTexture(size = 512) {
   const cx = size / 2;
   const cy = size / 2;
 
-  // Warm white sclera with subtle soft outer shading
-  ctx.fillStyle = '#fcfaf7';
+  // Natural warm sclera with soft orbital ambient vignette
+  ctx.fillStyle = '#fbf7f2';
   ctx.fillRect(0, 0, size, size);
 
-  const scleraShadow = ctx.createRadialGradient(cx, cy, size * 0.16, cx, cy, size * 0.42);
+  const scleraShadow = ctx.createRadialGradient(cx, cy, size * 0.14, cx, cy, size * 0.44);
   scleraShadow.addColorStop(0, 'rgba(255,255,255,0)');
-  scleraShadow.addColorStop(1, 'rgba(215, 195, 188, 0.35)');
+  scleraShadow.addColorStop(0.7, 'rgba(218, 196, 188, 0.18)');
+  scleraShadow.addColorStop(1, 'rgba(182, 148, 138, 0.46)');
   ctx.fillStyle = scleraShadow;
   ctx.fillRect(0, 0, size, size);
 
-  // Warm deep espresso-brown iris with amber lower bounce crescent (classic Pixar sparkle)
-  const irisR = size * 0.215;
-  const irisGrad = ctx.createRadialGradient(cx, cy, irisR * 0.2, cx, cy, irisR);
-  irisGrad.addColorStop(0, '#1e0e08');
-  irisGrad.addColorStop(0.55, '#592c16');
-  irisGrad.addColorStop(0.84, '#36180b');
-  irisGrad.addColorStop(1, '#100704');
+  // Subtle upper eyelid cast shadow across top of eye globe
+  const upperShade = ctx.createLinearGradient(0, cy - size * 0.24, 0, cy);
+  upperShade.addColorStop(0, 'rgba(115, 78, 70, 0.34)');
+  upperShade.addColorStop(1, 'rgba(115, 78, 70, 0)');
+  ctx.fillStyle = upperShade;
+  ctx.fillRect(0, 0, size, size * 0.55);
+
+  // Disney-inspired soulful almond eye iris proportion showing crisp bright sclera corners
+  const irisR = size * 0.196;
+  const irisGrad = ctx.createRadialGradient(cx, cy, irisR * 0.16, cx, cy, irisR);
+  irisGrad.addColorStop(0, '#160a05');
+  irisGrad.addColorStop(0.48, '#663419');
+  irisGrad.addColorStop(0.76, '#3e1c0c');
+  irisGrad.addColorStop(0.92, '#1f0d06');
+  irisGrad.addColorStop(1, '#0c0503');
 
   ctx.fillStyle = irisGrad;
   ctx.beginPath();
   ctx.arc(cx, cy, irisR, 0, Math.PI * 2);
   ctx.fill();
 
-  const amberBounce = ctx.createRadialGradient(cx - irisR * 0.15, cy + irisR * 0.38, 2, cx, cy + irisR * 0.35, irisR * 0.72);
-  amberBounce.addColorStop(0, 'rgba(182, 108, 44, 0.55)');
-  amberBounce.addColorStop(1, 'rgba(182, 108, 44, 0)');
+  const amberBounce = ctx.createRadialGradient(cx - irisR * 0.12, cy + irisR * 0.35, 2, cx, cy + irisR * 0.32, irisR * 0.72);
+  amberBounce.addColorStop(0, 'rgba(222, 146, 68, 0.72)');
+  amberBounce.addColorStop(1, 'rgba(222, 146, 68, 0)');
   ctx.fillStyle = amberBounce;
   ctx.beginPath();
-  ctx.arc(cx, cy, irisR * 0.92, 0, Math.PI * 2);
+  ctx.arc(cx, cy, irisR * 0.88, 0, Math.PI * 2);
   ctx.fill();
 
-  // Subtle iris radial fibers
-  ctx.strokeStyle = 'rgba(130, 74, 42, 0.32)';
-  ctx.lineWidth = 2;
-  for (let i = 0; i < 36; i++) {
-    const a = (i / 36) * Math.PI * 2;
+  // Fine multi-layered iris radial fibers
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(182, 114, 62, 0.38)' : 'rgba(65, 32, 16, 0.36)';
+    ctx.lineWidth = i % 3 === 0 ? 2.2 : 1.3;
     ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(a) * irisR * 0.48, cy + Math.sin(a) * irisR * 0.48);
-    ctx.lineTo(cx + Math.cos(a) * irisR * 0.9, cy + Math.sin(a) * irisR * 0.9);
+    ctx.moveTo(cx + Math.cos(a) * irisR * 0.44, cy + Math.sin(a) * irisR * 0.44);
+    ctx.lineTo(cx + Math.cos(a) * irisR * 0.88, cy + Math.sin(a) * irisR * 0.88);
     ctx.stroke();
   }
 
   // Deep glossy pupil
-  ctx.fillStyle = '#090606';
+  ctx.fillStyle = '#070404';
   ctx.beginPath();
-  ctx.arc(cx, cy, irisR * 0.5, 0, Math.PI * 2);
+  ctx.arc(cx, cy, irisR * 0.44, 0, Math.PI * 2);
   ctx.fill();
 
-  // Dual Pixar catchlights
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+  // Crisp romantic dual catchlights
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.98)';
   ctx.beginPath();
-  ctx.ellipse(cx + irisR * 0.34, cy - irisR * 0.34, irisR * 0.21, irisR * 0.16, -0.4, 0, Math.PI * 2);
+  ctx.ellipse(cx + irisR * 0.32, cy - irisR * 0.32, irisR * 0.2, irisR * 0.15, -0.42, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
   ctx.beginPath();
-  ctx.arc(cx - irisR * 0.26, cy + irisR * 0.28, irisR * 0.085, 0, Math.PI * 2);
+  ctx.arc(cx - irisR * 0.26, cy + irisR * 0.27, irisR * 0.08, 0, Math.PI * 2);
   ctx.fill();
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -340,8 +468,8 @@ export function createPixarEyeTexture(size = 512) {
 }
 
 /**
- * Creates a Pixar-style UV face skin texture tailored to Shubham's likeness
- * (warm wheatish skin, soft cheek warmth, neat jawline beard, mustache, and soul patch).
+ * Creates a natural sculpted UV face skin texture tailored to Shubham's clean-shaven likeness
+ * with cheekbone/jaw tonal contouring, philtrum subtle depth, and warm Chandan tilak.
  */
 export function createGroomFaceTexture(size = 1024) {
   const canvas = document.createElement('canvas');
@@ -351,46 +479,90 @@ export function createGroomFaceTexture(size = 1024) {
   const cx = size * 0.5;
   const cy = size * 0.5;
 
-  // Base warm wheatish-olive skin
-  ctx.fillStyle = '#d9986d';
+  // Warm caramel-wheatish Pixar skin base (rich healthy tone without chalky wash)
+  ctx.fillStyle = '#d89062';
   ctx.fillRect(0, 0, size, size);
 
-  // Forehead & mid-face warm highlight
-  const faceGlow = ctx.createRadialGradient(cx, cy * 0.92, size * 0.02, cx, cy, size * 0.24);
-  faceGlow.addColorStop(0, 'rgba(235, 178, 138, 0.65)');
-  faceGlow.addColorStop(1, 'rgba(217, 152, 109, 0)');
+  // Forehead, nose-bridge & mid-face warm key highlight
+  const faceGlow = ctx.createRadialGradient(cx, cy * 0.92, size * 0.02, cx, cy, size * 0.23);
+  faceGlow.addColorStop(0, 'rgba(242, 186, 148, 0.56)');
+  faceGlow.addColorStop(1, 'rgba(216, 144, 98, 0)');
   ctx.fillStyle = faceGlow;
   ctx.fillRect(0, 0, size, size);
 
-  // Warm rosy cheek & nose warmth
+  // Subtle nasal bridge & tip light highlight
+  const noseGlow = ctx.createLinearGradient(cx, cy - size * 0.03, cx, cy + size * 0.05);
+  noseGlow.addColorStop(0, 'rgba(244, 198, 162, 0.45)');
+  noseGlow.addColorStop(1, 'rgba(232, 174, 134, 0.3)');
+  ctx.fillStyle = noseGlow;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + size * 0.012, size * 0.012, size * 0.036, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Warm cheekbone blush + subtle hollow below cheekbones for realistic bone structure
   [-1, 1].forEach((side) => {
-    const cheek = ctx.createRadialGradient(cx + side * size * 0.068, cy + size * 0.045, 2, cx + side * size * 0.068, cy + size * 0.045, size * 0.045);
-    cheek.addColorStop(0, 'rgba(218, 102, 86, 0.34)');
-    cheek.addColorStop(1, 'rgba(218, 102, 86, 0)');
+    const cheek = ctx.createRadialGradient(
+      cx + side * size * 0.068,
+      cy + size * 0.038,
+      2,
+      cx + side * size * 0.068,
+      cy + size * 0.038,
+      size * 0.042
+    );
+    cheek.addColorStop(0, 'rgba(214, 108, 86, 0.3)');
+    cheek.addColorStop(1, 'rgba(214, 108, 86, 0)');
     ctx.fillStyle = cheek;
+    ctx.fillRect(0, 0, size, size);
+
+    const hollow = ctx.createRadialGradient(
+      cx + side * size * 0.088,
+      cy + size * 0.088,
+      2,
+      cx + side * size * 0.088,
+      cy + size * 0.088,
+      size * 0.048
+    );
+    hollow.addColorStop(0, 'rgba(154, 92, 62, 0.22)');
+    hollow.addColorStop(1, 'rgba(154, 92, 62, 0)');
+    ctx.fillStyle = hollow;
     ctx.fillRect(0, 0, size, size);
   });
 
-  // Subtle under-eye / brow contour
+  // Under-eye / orbital crease & brow contour
   [-1, 1].forEach((side) => {
-    const socket = ctx.createRadialGradient(cx + side * size * 0.045, cy - size * 0.008, 4, cx + side * size * 0.045, cy - size * 0.008, size * 0.038);
-    socket.addColorStop(0, 'rgba(130, 74, 48, 0.28)');
-    socket.addColorStop(1, 'rgba(130, 74, 48, 0)');
+    const socket = ctx.createRadialGradient(
+      cx + side * size * 0.045,
+      cy - size * 0.008,
+      4,
+      cx + side * size * 0.045,
+      cy - size * 0.008,
+      size * 0.038
+    );
+    socket.addColorStop(0, 'rgba(122, 68, 44, 0.34)');
+    socket.addColorStop(1, 'rgba(122, 68, 44, 0)');
     ctx.fillStyle = socket;
     ctx.fillRect(0, 0, size, size);
   });
 
-  // Clean-shaven warm jawline & chin contour
-  const chinShade = ctx.createRadialGradient(cx, cy + size * 0.14, 4, cx, cy + size * 0.16, size * 0.11);
-  chinShade.addColorStop(0, 'rgba(175, 108, 74, 0.2)');
-  chinShade.addColorStop(1, 'rgba(175, 108, 74, 0)');
+  // Philtrum dip & clean-shaven warm jawline shadow
+  const philtrum = ctx.createLinearGradient(cx, cy + size * 0.048, cx, cy + size * 0.072);
+  philtrum.addColorStop(0, 'rgba(165, 102, 70, 0.28)');
+  philtrum.addColorStop(1, 'rgba(165, 102, 70, 0)');
+  ctx.fillStyle = philtrum;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + size * 0.06, size * 0.008, size * 0.015, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const chinShade = ctx.createRadialGradient(cx, cy + size * 0.145, 4, cx, cy + size * 0.165, size * 0.115);
+  chinShade.addColorStop(0, 'rgba(164, 98, 66, 0.24)');
+  chinShade.addColorStop(1, 'rgba(164, 98, 66, 0)');
   ctx.fillStyle = chinShade;
   ctx.fillRect(0, 0, size, size);
 
   // Subtle Chandan tilak dot on forehead
   ctx.fillStyle = '#f8ebd1';
   ctx.beginPath();
-  ctx.ellipse(cx, cy - size * 0.078, size * 0.005, size * 0.011, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy - size * 0.076, size * 0.005, size * 0.011, 0, 0, Math.PI * 2);
   ctx.fill();
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -400,8 +572,8 @@ export function createGroomFaceTexture(size = 1024) {
 }
 
 /**
- * Creates a Pixar-style UV face skin texture tailored to Anamika's likeness
- * (luminous fair-wheatish skin, soft rosy cheeks, subtle winged eye contour, rose-berry lips, bindi & Chandan kalka).
+ * Creates a natural sculpted UV face skin texture tailored to Anamika's likeness
+ * with luminous skin warmth, sculpted cheekbone glow, orbital depth, bindi & Chandan kalka.
  */
 export function createBrideFaceTexture(size = 1024) {
   const canvas = document.createElement('canvas');
@@ -411,38 +583,84 @@ export function createBrideFaceTexture(size = 1024) {
   const cx = size * 0.5;
   const cy = size * 0.5;
 
-  // Warm fair-wheatish luminous skin
-  ctx.fillStyle = '#e8b18c';
+  // Rich luminous warm peach-wheatish skin
+  ctx.fillStyle = '#e5a67c';
   ctx.fillRect(0, 0, size, size);
 
-  const glow = ctx.createRadialGradient(cx, cy * 0.92, size * 0.02, cx, cy, size * 0.25);
-  glow.addColorStop(0, 'rgba(247, 203, 173, 0.72)');
-  glow.addColorStop(1, 'rgba(232, 177, 140, 0)');
+  const glow = ctx.createRadialGradient(cx, cy * 0.92, size * 0.02, cx, cy, size * 0.24);
+  glow.addColorStop(0, 'rgba(247, 200, 168, 0.58)');
+  glow.addColorStop(1, 'rgba(229, 166, 124, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, size, size);
 
-  // Rosy peach-pink cheeks
+  // Delicate nasal bridge sheen
+  ctx.fillStyle = 'rgba(255, 224, 198, 0.42)';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + size * 0.012, size * 0.01, size * 0.032, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Rosy peach-pink cheeks & soft jawline sculpt
   [-1, 1].forEach((side) => {
-    const cheek = ctx.createRadialGradient(cx + side * size * 0.064, cy + size * 0.042, 2, cx + side * size * 0.064, cy + size * 0.042, size * 0.042);
-    cheek.addColorStop(0, 'rgba(238, 108, 118, 0.42)');
-    cheek.addColorStop(1, 'rgba(238, 108, 118, 0)');
+    const cheek = ctx.createRadialGradient(
+      cx + side * size * 0.064,
+      cy + size * 0.038,
+      2,
+      cx + side * size * 0.064,
+      cy + size * 0.038,
+      size * 0.04
+    );
+    cheek.addColorStop(0, 'rgba(236, 108, 118, 0.36)');
+    cheek.addColorStop(1, 'rgba(236, 108, 118, 0)');
     ctx.fillStyle = cheek;
+    ctx.fillRect(0, 0, size, size);
+
+    const jaw = ctx.createRadialGradient(
+      cx + side * size * 0.086,
+      cy + size * 0.095,
+      2,
+      cx + side * size * 0.086,
+      cy + size * 0.095,
+      size * 0.045
+    );
+    jaw.addColorStop(0, 'rgba(186, 114, 88, 0.16)');
+    jaw.addColorStop(1, 'rgba(186, 114, 88, 0)');
+    ctx.fillStyle = jaw;
     ctx.fillRect(0, 0, size, size);
   });
 
-  // Soft winged kohl/liner shadow around eye sockets
+  // Soft winged kohl/liner shadow & romantic rose-gold eyelid shimmer around eye sockets
   [-1, 1].forEach((side) => {
-    const lid = ctx.createRadialGradient(cx + side * size * 0.043, cy - size * 0.008, 3, cx + side * size * 0.043, cy - size * 0.008, size * 0.036);
-    lid.addColorStop(0, 'rgba(85, 36, 32, 0.26)');
+    const lid = ctx.createRadialGradient(
+      cx + side * size * 0.043,
+      cy - size * 0.008,
+      3,
+      cx + side * size * 0.043,
+      cy - size * 0.008,
+      size * 0.036
+    );
+    lid.addColorStop(0, 'rgba(85, 36, 32, 0.28)');
     lid.addColorStop(1, 'rgba(85, 36, 32, 0)');
     ctx.fillStyle = lid;
     ctx.fillRect(0, 0, size, size);
+
+    const shimmer = ctx.createRadialGradient(
+      cx + side * size * 0.043,
+      cy - size * 0.022,
+      2,
+      cx + side * size * 0.043,
+      cy - size * 0.022,
+      size * 0.024
+    );
+    shimmer.addColorStop(0, 'rgba(244, 174, 148, 0.38)');
+    shimmer.addColorStop(1, 'rgba(244, 174, 148, 0)');
+    ctx.fillStyle = shimmer;
+    ctx.fillRect(0, 0, size, size);
   });
 
-  // Subtle smile-corner & chin contour warmth (3D sculpted lips sit cleanly in front)
-  const mouthSoft = ctx.createRadialGradient(cx, cy + size * 0.08, 3, cx, cy + size * 0.08, size * 0.042);
-  mouthSoft.addColorStop(0, 'rgba(205, 118, 96, 0.22)');
-  mouthSoft.addColorStop(1, 'rgba(205, 118, 96, 0)');
+  // Subtle smile-corner & chin contour warmth
+  const mouthSoft = ctx.createRadialGradient(cx, cy + size * 0.078, 3, cx, cy + size * 0.078, size * 0.04);
+  mouthSoft.addColorStop(0, 'rgba(195, 108, 88, 0.24)');
+  mouthSoft.addColorStop(1, 'rgba(195, 108, 88, 0)');
   ctx.fillStyle = mouthSoft;
   ctx.fillRect(0, 0, size, size);
 
@@ -452,7 +670,7 @@ export function createBrideFaceTexture(size = 1024) {
   ctx.arc(cx, cy - size * 0.056, size * 0.011, 0, Math.PI * 2);
   ctx.fill();
 
-  // Delicate Bengali Chandan Kalka curving vines above eyebrows (matching bride-3d.png)
+  // Delicate Bengali Chandan Kalka curving vines above eyebrows
   [-1, 1].forEach((side) => {
     ctx.strokeStyle = 'rgba(255, 248, 236, 0.92)';
     ctx.lineWidth = 3.2;
@@ -489,11 +707,11 @@ export function createPanjabiTexture(size = 512) {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
 
-  // Rich ivory-champagne silk base matching groom-3d.png
+  // Luminous ivory-champagne silk base matching groom-3d.png (bright & crisp)
   const grad = ctx.createLinearGradient(0, 0, 0, size);
-  grad.addColorStop(0, '#f7ebd4');
-  grad.addColorStop(0.6, '#f0dec0');
-  grad.addColorStop(1, '#ebd4ae');
+  grad.addColorStop(0, '#fcf3e0');
+  grad.addColorStop(0.6, '#f6e7c8');
+  grad.addColorStop(1, '#f0dbb5');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -501,42 +719,44 @@ export function createPanjabiTexture(size = 512) {
   for (let y = 32; y < size - 24; y += 44) {
     for (let x = 24; x < size; x += 44) {
       const ox = (y / 44) % 2 === 0 ? 0 : 22;
-      ctx.fillStyle = 'rgba(196, 162, 108, 0.28)';
+      ctx.fillStyle = 'rgba(182, 132, 68, 0.36)';
       ctx.beginPath();
       ctx.ellipse((x + ox) % size, y, 4.5, 6.5, 0, 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
-  // Intricate narrow maroon & gold embroidered chest placket (like groom-3d.png)
+  // Intricate deep maroon & antique gold embroidered chest placket (like groom-3d.png)
   const cx = size * 0.5;
-  ctx.strokeStyle = '#922026';
-  ctx.lineWidth = 18;
+  ctx.strokeStyle = '#7d1422';
+  ctx.lineWidth = 22;
   ctx.beginPath();
-  ctx.moveTo(cx - 18, 4);
-  ctx.lineTo(cx - 18, size * 0.34);
-  ctx.lineTo(cx, size * 0.39);
-  ctx.lineTo(cx + 18, size * 0.34);
-  ctx.lineTo(cx + 18, 4);
+  ctx.moveTo(cx - 20, 4);
+  ctx.lineTo(cx - 20, size * 0.34);
+  ctx.lineTo(cx, size * 0.4);
+  ctx.lineTo(cx + 20, size * 0.34);
+  ctx.lineTo(cx + 20, 4);
   ctx.stroke();
 
-  ctx.strokeStyle = '#e7be6a';
-  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#dca642';
+  ctx.lineWidth = 3;
   ctx.stroke();
 
-  // Inner cream button strip & 3 cream-gold buttons
-  ctx.fillStyle = '#f8eed9';
+  // Inner cream button strip & 4 cream-gold buttons
+  ctx.fillStyle = '#fcf3e0';
   ctx.fillRect(cx - 10, 4, 20, size * 0.33);
-  for (let i = 0; i < 3; i++) {
-    ctx.fillStyle = '#cfa052';
+  for (let i = 0; i < 4; i++) {
+    ctx.fillStyle = '#c89238';
     ctx.beginPath();
-    ctx.arc(cx, 44 + i * 36, 4, 0, Math.PI * 2);
+    ctx.arc(cx, 38 + i * 32, 4.2, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Subtle double-stitched silk Kurta hem
-  ctx.fillStyle = 'rgba(182, 140, 84, 0.45)';
-  ctx.fillRect(0, size - 10, size, 3);
+  // Crisp antique-gold double-stitched silk Kurta hem
+  ctx.fillStyle = 'rgba(176, 128, 62, 0.6)';
+  ctx.fillRect(0, size - 14, size, 4);
+  ctx.fillStyle = 'rgba(125, 20, 34, 0.5)';
+  ctx.fillRect(0, size - 8, size, 2.5);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -554,37 +774,42 @@ export function createDhutiTexture(size = 512) {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
 
-  // Luminous ivory-cream silk base matching groom-3d.png
+  // Luminous ivory-cream fine handloom silk base
   const grad = ctx.createLinearGradient(0, 0, 0, size);
-  grad.addColorStop(0, '#f5e7cb');
-  grad.addColorStop(0.65, '#f0dec0');
-  grad.addColorStop(1, '#ead4ae');
+  grad.addColorStop(0, '#f7ebd1');
+  grad.addColorStop(0.6, '#f1dfc0');
+  grad.addColorStop(1, '#ebd4ad');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
-  // Soft vertical silk pleat depth
-  for (let x = 0; x < size; x += 26) {
-    const fold = ctx.createLinearGradient(x, 0, x + 26, 0);
-    fold.addColorStop(0, 'rgba(255, 252, 245, 0.28)');
-    fold.addColorStop(0.5, 'rgba(196, 165, 118, 0.16)');
-    fold.addColorStop(1, 'rgba(255, 252, 245, 0.28)');
+  // Crisp alternating vertical accordion pleat highlights & shadow crevices
+  for (let x = 0; x < size; x += 24) {
+    const fold = ctx.createLinearGradient(x, 0, x + 24, 0);
+    fold.addColorStop(0, 'rgba(255, 252, 245, 0.34)');
+    fold.addColorStop(0.45, 'rgba(182, 146, 98, 0.18)');
+    fold.addColorStop(0.55, 'rgba(165, 128, 82, 0.22)');
+    fold.addColorStop(1, 'rgba(255, 252, 245, 0.34)');
     ctx.fillStyle = fold;
-    ctx.fillRect(x, 0, 26, size);
+    ctx.fillRect(x, 0, 24, size);
   }
 
-  // Gold-tan embroidered Bengali Dhuti border (matching groom-3d.png ankle/kocha trim)
-  ctx.fillStyle = '#c5974e';
-  ctx.fillRect(0, size - 34, size, 5);
-  ctx.fillStyle = '#dfc084';
-  ctx.fillRect(0, size - 29, size, 17);
-  ctx.fillStyle = '#9c6e32';
+  // Traditional Bengali Dhuti Maroon & Gold Zari Paar (border along hem / kocha edge)
+  ctx.fillStyle = '#8d2026';
+  ctx.fillRect(0, size - 36, size, 4);
+  ctx.fillStyle = '#c8984a';
+  ctx.fillRect(0, size - 32, size, 4);
+  ctx.fillStyle = '#e5c686';
+  ctx.fillRect(0, size - 28, size, 16);
+  ctx.fillStyle = '#8d2026';
   for (let x = 10; x < size; x += 20) {
     ctx.beginPath();
-    ctx.arc(x, size - 20, 4, 0, Math.PI * 2);
+    ctx.arc(x, size - 20, 3.2, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.fillStyle = '#c5974e';
+  ctx.fillStyle = '#c8984a';
   ctx.fillRect(0, size - 12, size, 4);
+  ctx.fillStyle = '#8d2026';
+  ctx.fillRect(0, size - 8, size, 3);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
@@ -973,5 +1198,278 @@ export function createProjectedTorsoTexture(imgSrc, { crop, baseClothHex, stamp 
   };
   img.src = imgSrc;
 
+  return tex;
+}
+
+
+/**
+ * Generates a soft luminous radial fairy-starlight orb alpha texture for magical bokeh sparkles.
+ */
+export function createSparkleGlowTexture(size = 128) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const cx = size * 0.5;
+  const cy = size * 0.5;
+
+  const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, size * 0.48);
+  grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  grad.addColorStop(0.24, 'rgba(255, 232, 175, 0.92)');
+  grad.addColorStop(0.55, 'rgba(255, 196, 118, 0.32)');
+  grad.addColorStop(1, 'rgba(255, 175, 100, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Delicate 4-point fairytale star glint
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, size * 0.34, size * 0.025, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, size * 0.025, size * 0.34, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Generates a realistic Golden-Hour Heavenly sky dome texture:
+ * crisp atmospheric azure upper sky melting smoothly into warm sunlit apricot-gold horizon mist
+ * with multi-layered natural cumulus & cirrus clouds (no blurry polka-dot stars).
+ */
+export function createFairytaleSkyTexture(width = 2048, height = 1024) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  // Atmospheric gradient: deep cobalt-azure zenith -> serene sky blue -> warm sunlit horizon mist
+  const sky = ctx.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#0f2b66');
+  sky.addColorStop(0.36, '#1f53a2');
+  sky.addColorStop(0.45, '#3b79c9');
+  sky.addColorStop(0.49, '#7db2eb');
+  sky.addColorStop(0.51, '#ede8e2');
+  sky.addColorStop(0.56, '#d4e2f5');
+  sky.addColorStop(1, '#b5cae6');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, height);
+
+  // Natural golden-hour low sun disc & atmospheric scattering halo behind the mandap horizon
+  const sunX = width * 0.48;
+  const sunY = height * 0.475;
+  const sunGlow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, width * 0.34);
+  sunGlow.addColorStop(0, 'rgba(255, 250, 232, 0.78)');
+  sunGlow.addColorStop(0.18, 'rgba(255, 232, 192, 0.42)');
+  sunGlow.addColorStop(0.55, 'rgba(255, 214, 178, 0.16)');
+  sunGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = sunGlow;
+  ctx.fillRect(0, 0, width, height);
+
+  // High wispy sunlit cirrus streaks
+  for (let i = 0; i < 28; i++) {
+    const cx = Math.random() * width;
+    const cy = height * (0.36 + Math.random() * 0.09);
+    const rx = 120 + Math.random() * 220;
+    const ry = 8 + Math.random() * 16;
+    const wisp = ctx.createRadialGradient(cx, cy, 2, cx, cy, rx);
+    wisp.addColorStop(0, 'rgba(255, 252, 248, 0.34)');
+    wisp.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((Math.random() - 0.5) * 0.14);
+    ctx.scale(1, ry / rx);
+    ctx.translate(-cx, -cy);
+    ctx.fillStyle = wisp;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Natural horizon cumulus bands: cool blue-lavender shadow base + sunlit warm cream crest
+  for (let c = 0; c < 42; c++) {
+    const cx = Math.random() * width;
+    const cy = height * (0.455 + Math.random() * 0.05);
+    const rx = 70 + Math.random() * 140;
+    const ry = 18 + Math.random() * 34;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, ry / rx);
+    ctx.translate(-cx, -cy);
+    const base = ctx.createRadialGradient(cx, cy + rx * 0.18, 4, cx, cy + rx * 0.18, rx);
+    base.addColorStop(0, 'rgba(150, 178, 218, 0.48)');
+    base.addColorStop(1, 'rgba(150, 178, 218, 0)');
+    ctx.fillStyle = base;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rx, 0, Math.PI * 2);
+    ctx.fill();
+
+    const crest = ctx.createRadialGradient(cx, cy - rx * 0.15, 4, cx, cy - rx * 0.15, rx * 0.92);
+    crest.addColorStop(0, 'rgba(255, 252, 246, 0.72)');
+    crest.addColorStop(0.55, 'rgba(248, 249, 255, 0.3)');
+    crest.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = crest;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Crisp 1px high-altitude celestial star pinpricks at the very upper zenith only
+  for (let i = 0; i < 180; i++) {
+    const sx = Math.random() * width;
+    const sy = height * (0.14 + Math.random() * 0.24);
+    ctx.fillStyle = `rgba(255, 252, 240, ${0.35 + Math.random() * 0.45})`;
+    ctx.fillRect(sx, sy, 1.3, 1.3);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Creates a natural multi-depth atmospheric cloud-sea floor texture with cool blue-slate cloud
+ * troughs and sunlit ivory-white cloud ridges so depth below the walkway reads naturally.
+ */
+export function createHeavenCloudFloorTexture(size = 1024) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#c2d5ee';
+  ctx.fillRect(0, 0, size, size);
+
+  for (let i = 0; i < 120; i++) {
+    const cx = Math.random() * size;
+    const cy = Math.random() * size;
+    const r = 55 + Math.random() * 145;
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, r);
+    if (i % 3 === 0) {
+      g.addColorStop(0, 'rgba(255, 252, 248, 0.72)');
+      g.addColorStop(0.55, 'rgba(244, 248, 255, 0.34)');
+      g.addColorStop(1, 'rgba(244, 248, 255, 0)');
+    } else if (i % 3 === 1) {
+      g.addColorStop(0, 'rgba(162, 188, 224, 0.45)');
+      g.addColorStop(1, 'rgba(162, 188, 224, 0)');
+    } else {
+      g.addColorStop(0, 'rgba(252, 240, 234, 0.42)');
+      g.addColorStop(1, 'rgba(252, 240, 234, 0)');
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(10, 10);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Creates a natural cream-ivory carved marble courtyard stone texture with delicate golden mineral veins.
+ */
+export function createMarbleDeckTexture(size = 512) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#f2e9da';
+  ctx.fillRect(0, 0, size, size);
+
+  for (let i = 0; i < 42; i++) {
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(196, 174, 142, 0.24)' : 'rgba(255, 252, 245, 0.38)';
+    ctx.lineWidth = 1 + Math.random() * 2.2;
+    ctx.beginPath();
+    const x0 = Math.random() * size;
+    const y0 = Math.random() * size;
+    ctx.moveTo(x0, y0);
+    ctx.bezierCurveTo(
+      x0 + (Math.random() - 0.5) * 140,
+      y0 + (Math.random() - 0.5) * 140,
+      x0 + (Math.random() - 0.5) * 180,
+      y0 + (Math.random() - 0.5) * 180,
+      Math.random() * size,
+      Math.random() * size
+    );
+    ctx.stroke();
+  }
+
+  // Subtle coursed marble tile grid lines
+  ctx.strokeStyle = 'rgba(176, 152, 118, 0.25)';
+  ctx.lineWidth = 2;
+  for (let g = 0; g < size; g += 128) {
+    ctx.strokeRect(g, 0, 128, size);
+    ctx.strokeRect(0, g, size, 128);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 26);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+
+/**
+ * Creates a natural carved royal sandstone-limestone texture with organic travertine
+ * bands and subtle architectural relief grain for the King-Dynasty Heaven Gate.
+ */
+export function createRoyalSandstoneTexture(size = 512) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Warm heritage Rajasthan/Vishnupur cream-ochre sandstone base for sculpted contrast against sky & clouds
+  const grad = ctx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0, '#e8cda4');
+  grad.addColorStop(0.5, '#dcc094');
+  grad.addColorStop(1, '#cead7d');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle horizontal sedimentary travertine bands & mineral grain
+  for (let y = 0; y < size; y += 6) {
+    ctx.fillStyle = y % 12 === 0 ? 'rgba(255, 248, 234, 0.16)' : 'rgba(132, 92, 48, 0.11)';
+    ctx.fillRect(0, y, size, 3);
+  }
+  for (let i = 0; i < 520; i++) {
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(116, 78, 38, 0.1)' : 'rgba(255, 250, 240, 0.1)';
+    ctx.fillRect(Math.random() * size, Math.random() * size, 2 + Math.random() * 4, 2);
+  }
+
+  // Carved masonry block joints
+  ctx.strokeStyle = 'rgba(128, 92, 48, 0.28)';
+  ctx.lineWidth = 2;
+  for (let y = 0; y < size; y += 64) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(size, y);
+    ctx.stroke();
+    const offset = (y / 64) % 2 === 0 ? 0 : 64;
+    for (let x = offset; x < size; x += 128) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y + 64);
+      ctx.stroke();
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

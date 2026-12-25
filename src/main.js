@@ -27,38 +27,38 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.06;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x330813);
-scene.fog = new THREE.FogExp2(0x330813, 0.03);
+scene.background = new THREE.Color(0x9ec1eb);
+scene.fog = new THREE.FogExp2(0xd5e3f5, 0.011);
 
-// Studio PMREM Environment for Pixar-grade eye catchlights, skin sheen & metallic gold luster
+// Studio PMREM Environment for natural specular catchlights & silk luster
 const pmremGenerator = new THREE.PMREMGenerator(renderer);
 const studioEnv = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environment = studioEnv;
-scene.environmentIntensity = 0.52;
+scene.environmentIntensity = 0.68;
 
-const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
 
-// Filmic Post-Processing (Subtle Golden Mandap Bloom)
+// Filmic Post-Processing (Gentle Heavenly Sunlit Bloom without over-bright halos)
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
-  0.14, // subtle crisp glow without washing out character detail
+  0.14,
   0.45,
-  0.9
+  0.92
 );
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
-// Lighting (Warm Mandap Key Light + Soft Studio & Floor Bounce Fill)
-const hemiLight = new THREE.HemisphereLight(0xffe7c4, 0xa85546, 1.25);
+// Balanced Natural Heavenly Skylight & Soft Cloud Bounce (no focused side spotlights)
+const hemiLight = new THREE.HemisphereLight(0xfffaf2, 0xe8f0ff, 1.55);
 scene.add(hemiLight);
 
-const keyLight = new THREE.DirectionalLight(0xffdba8, 2.0);
-keyLight.position.set(4, 8, 6);
+const keyLight = new THREE.DirectionalLight(0xfff0d4, 1.75);
+keyLight.position.set(4.5, 9.0, 6.5);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(1024, 1024);
 keyLight.shadow.camera.near = 1;
@@ -70,12 +70,8 @@ keyLight.shadow.camera.bottom = -6;
 scene.add(keyLight);
 scene.add(keyLight.target);
 
-const couplePointLight = new THREE.PointLight(0xffe4be, 1.55, 12, 1.4);
-couplePointLight.position.set(0, 2.4, -22);
-scene.add(couplePointLight);
-
-// Soft warm lower fill light to illuminate saree zari hem & dhoti pleats cleanly
-const lowerDressFillLight = new THREE.PointLight(0xffe5c2, 0.72, 8, 1.4);
+// Soft broad white-cloud upward fill illuminating dhoti pleats & saree hem evenly
+const lowerDressFillLight = new THREE.PointLight(0xfff9f2, 0.75, 14, 1.2);
 lowerDressFillLight.position.set(0, 0.45, -22);
 scene.add(lowerDressFillLight);
 
@@ -679,11 +675,10 @@ function animate() {
 
   couple.root.position.z = currentCoupleZ;
 
-  // Move studio lights along with the couple so shadows & highlights stay crisp
-  keyLight.position.set(4, 8, currentCoupleZ + 6);
-  keyLight.target.position.set(0, 1, currentCoupleZ);
-  couplePointLight.position.set(0.2, 2.4, currentCoupleZ + 2.2);
-  lowerDressFillLight.position.set(0, 0.45, currentCoupleZ + 1.85);
+  // Keep natural directional daylight & cloud bounce centered smoothly along the walkway
+  keyLight.position.set(4.5, 9.0, currentCoupleZ + 6.5);
+  keyLight.target.position.set(0, 1.15, currentCoupleZ);
+  lowerDressFillLight.position.set(0, 0.5, currentCoupleZ + 2.0);
 
   // Smoothly damp orbit offset back toward zero when not dragging
   if (!isDragging) {
@@ -695,10 +690,10 @@ function animate() {
 
   // Responsive camera framing so story cards never block the couple
   const isMobile = window.innerWidth <= 960;
-  const camRadius = isMobile ? (mobileCardsHidden ? 5.1 : 6.0) : 4.9;
-  const baseYaw = isMobile ? 0.0 : -0.22;
+  const camRadius = isMobile ? (mobileCardsHidden ? 5.2 : 6.1) : 4.75;
+  const baseYaw = isMobile ? 0.0 : -0.2;
   const yaw = baseYaw + currentOrbitYaw;
-  const baseHeight = (isMobile ? (mobileCardsHidden ? 1.75 : 1.82) : 1.78) + currentOrbitPitch * 2.2;
+  const baseHeight = (isMobile ? (mobileCardsHidden ? 1.85 : 1.9) : 1.84) + currentOrbitPitch * 2.2;
 
   camera.position.set(
     Math.sin(yaw) * camRadius,
@@ -707,8 +702,8 @@ function animate() {
   );
 
   // On mobile, aim lower when details card is open so entire couple sits cleanly above the card
-  const mobileLookY = mobileCardsHidden ? 0.78 : 0.16;
-  lookTarget.set(isMobile ? 0 : -0.68, isMobile ? mobileLookY : 0.98, currentCoupleZ);
+  const mobileLookY = mobileCardsHidden ? 0.85 : 0.22;
+  lookTarget.set(isMobile ? 0 : -0.68, isMobile ? mobileLookY : 1.08, currentCoupleZ);
   camera.lookAt(lookTarget);
 
   couple.update(dt, elapsed, walkVelocity);
