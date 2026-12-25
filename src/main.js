@@ -154,11 +154,11 @@ if (mobileCardToggleBtn) {
 }
 
 let toastTimer = null;
-function showToast(message) {
+function showToast(message, duration = 2600) {
   toastEl.textContent = message;
   toastEl.classList.add('visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2600);
+  toastTimer = setTimeout(() => toastEl.classList.remove('visible'), duration);
 }
 
 // =========================================================
@@ -171,7 +171,7 @@ function setCurtainOpen(shouldOpen) {
     particles.triggerPetalBurst(couple.root.position.z);
     couple.triggerCelebrate();
     audio.playCelebrationChime();
-    showToast(t.toasts.welcome);
+    showToast(t.toasts.welcome, 4200);
   } else {
     if (autoWalkActive) setAutoWalk(false);
     curtainOverlay.classList.remove('is-open');

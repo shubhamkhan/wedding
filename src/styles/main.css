@@ -1111,6 +1111,10 @@ body {
   border: 1px solid rgba(244, 207, 122, 0.55);
   color: #fff6e4;
   font-size: 13px;
+  line-height: 1.45;
+  width: max-content;
+  max-width: min(92vw, 480px);
+  text-align: center;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -1127,25 +1131,54 @@ body {
 @media (max-width: 960px) {
   .top-hud {
     top: max(10px, env(safe-area-inset-top));
-    left: 12px;
-    right: 12px;
+    left: 10px;
+    right: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
   }
 
   .brand-badge {
-    padding: 7px 12px;
-    border-radius: 13px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   .brand-bn {
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .brand-bn::after {
+    content: "·";
+    margin-left: 6px;
+    color: rgba(244, 207, 122, 0.75);
   }
 
   .brand-en {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .chapter-nav {
     display: none;
+  }
+
+  .hud-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .hud-icon-btn {
+    padding: 6px 11px;
+    font-size: 12px;
   }
 
   .mobile-chapter-badge,
@@ -1157,7 +1190,7 @@ body {
     min-height: 100dvh;
     align-items: flex-end;
     justify-content: center;
-    padding: 76px 12px 76px;
+    padding: 96px 12px 76px;
   }
 
   .story-card {
@@ -1174,6 +1207,40 @@ body {
     opacity: 0;
     transform: translateY(20px);
     pointer-events: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-bn,
+  .brand-en {
+    font-size: clamp(10.5px, 3vw, 12.5px);
+  }
+
+  .hud-btn-label {
+    display: none;
+  }
+
+  .mobile-chapter-badge {
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 6px 9px;
+    font-size: 10.5px;
+  }
+
+  .mobile-card-toggle-btn {
+    padding: 6px 9px;
+    font-size: 10.5px;
+  }
+
+  .hud-icon-btn {
+    padding: 6px 10px;
+  }
+
+  .ritual-toast {
+    top: 102px;
+    max-width: calc(100vw - 24px);
+    text-align: center;
   }
 }
 
@@ -1209,27 +1276,9 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .hud-btn-label {
-    display: none;
-  }
-
   .dock-btn {
     padding: 7px 11px;
     font-size: 12px;
-  }
-
-  .lightbox-nav-btn {
-    width: 34px;
-    height: 34px;
-    font-size: 20px;
-  }
-
-  .lightbox-prev {
-    left: 6px;
-  }
-
-  .lightbox-next {
-    right: 6px;
   }
 }
 
@@ -1360,4 +1409,29 @@ body {
 .lightbox-nav-btn:hover {
   background: rgba(123, 17, 34, 0.92);
   transform: translateY(-50%) scale(1.08);
+}
+
+@media (max-width: 720px) {
+  .lightbox-close-btn {
+    top: -10px;
+    right: -6px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .lightbox-nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+    background: rgba(34, 4, 10, 0.88);
+    border-color: rgba(244, 207, 122, 0.78);
+  }
+
+  .lightbox-prev {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
+  }
 }

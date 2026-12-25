@@ -121,7 +121,7 @@ export const TRANSLATIONS = {
       curtain: 'পর্দা'
     },
     toasts: {
-      welcome: 'শুভ লগ্নে স্বাগতম! শুভম ও অনামিকার গল্পে আপনাকে সাদর আমন্ত্রণ 🌸',
+      welcome: 'স্বাগতম! আমাদের সাথে হাঁটতে উপর–নিচে স্ক্রল করুন ↕️✨',
       closingCurtain: 'মঙ্গল পর্দা বন্ধ হচ্ছে 🎭',
       walking: 'আলপনা আঁকা পথে হাতে হাত রেখে হাঁটছি ✨',
       petals: 'পুষ্প বৃষ্টি · ভালোবাসার শিউলি ও গোলাপ ঝরে পড়ছে 🌸',
@@ -252,7 +252,7 @@ export const TRANSLATIONS = {
       curtain: 'Curtain'
     },
     toasts: {
-      welcome: 'Swagatam! Shubham & Anamika warmly welcome you 🌸',
+      welcome: 'Welcome! Scroll up & down to walk together along the aisle ↕️✨',
       closingCurtain: 'Drawing the Benarasi curtain 🎭',
       walking: 'Walking hand-in-hand down the Alpona path ✨',
       petals: 'Pushpa Brishti · Petals of love fill the air 🌸',
