@@ -50,10 +50,10 @@ export const TRANSLATIONS = {
       tag: 'পরিচিতি · অধ্যায় ২',
       title: 'দুই ঘর, এক আপন ঠিকানা',
       lead: 'গুরুজনদের স্নেহ-আশীর্বাদ ও পারিবারিক ঐতিহ্যের বন্ধনে বাঁধা পড়ছে খাঁ ও দাস পরিবার।',
-      groomTitle: 'কল্যাণীয় শুভম খাঁ',
-      groomMeta: 'পিতা - স্বর্গীয় শত্রুঘ্ন খাঁ · মাতা - শ্রীযুক্তা সুমিত্রা খাঁ · বোন - শিল্পা খাঁ · বিবড়দা, বাঁকুড়া',
-      brideTitle: 'কল্যাণীয়া অনামিকা দাস',
-      brideMeta: 'পিতা - শ্রী অপূর্ব দাস · মাতা - শ্রীমতী জয়া দাস · বোন - অন্তরা দাস · মালবাজার, জলপাইগুড়ি',
+      person1Title: 'কল্যাণীয় শুভম খাঁ',
+      person1Meta: 'পিতা - স্বর্গীয় শত্রুঘ্ন খাঁ · মাতা - শ্রীযুক্তা সুমিত্রা খাঁ · বোন - শিল্পা খাঁ · বিবড়দা, বাঁকুড়া',
+      person2Title: 'কল্যাণীয়া অনামিকা দাস',
+      person2Meta: 'পিতা - শ্রী অপূর্ব দাস · মাতা - শ্রীমতী জয়া দাস · বোন - অন্তরা দাস · মালবাজার, জলপাইগুড়ি',
       holudTitle: 'গায়ে হলুদ ও মঙ্গল শাঁখ',
       holudMeta: 'কাঁচা হলুদের ছোঁয়া, গাঁদা ফুলের মালা আর ধান-দূর্বার মঙ্গল আশীর্বাদে ভোরের উৎসব।'
     },
@@ -181,10 +181,10 @@ export const TRANSLATIONS = {
       tag: 'Porichiti · Chapter II',
       title: 'Two Families Become One',
       lead: 'Rooted in grace and guided by elders’ blessings, the Khan and Das families joyfully unite their homes and hearts.',
-      groomTitle: 'Shubham Khan',
-      groomMeta: 'S/o Late Shatrughna Khan & Smt. Sumitra Khan · Sister: Shilpa Khan · Bibarda, Bankura',
-      brideTitle: 'Anamika Das',
-      brideMeta: 'D/o Sri Apurba Das & Smt. Jaya Das · Sister: Antara Das · Malbazar, Jalpaiguri',
+      person1Title: 'Shubham Khan',
+      person1Meta: 'S/o Late Shatrughna Khan & Smt. Sumitra Khan · Sister: Shilpa Khan · Bibarda, Bankura',
+      person2Title: 'Anamika Das',
+      person2Meta: 'D/o Sri Apurba Das & Smt. Jaya Das · Sister: Antara Das · Malbazar, Jalpaiguri',
       holudTitle: 'Gaye Holud Morning',
       holudMeta: 'Fragrant turmeric, marigold garlands, paddy-durba, and joyful conch shells heralding the wedding.'
     },
@@ -267,3 +267,154 @@ export const TRANSLATIONS = {
     }
   }
 };
+
+/**
+ * Bride-side (Anamika / Mistu) content overrides for /mistu route.
+ */
+const BRIDE_OVERRIDES = {
+  bn: {
+    pageTitle: 'অনামিকা ও শুভম | শুভবিবাহ ২০২৭ — আমন্ত্রণ',
+    curtain: {
+      blessing: 'শ্রীশ্রী প্রজাপতয়ে নমঃ · শুভবিবাহ ২০২৭',
+      groomName: 'অনামিকা',
+      amp: 'ও',
+      brideName: 'শুভম',
+      subtitle: 'সানাইয়ের সুরে ও ছাঁদনাতলায় আমাদের ভালোবাসার গল্প',
+      sender: 'সাদর আমন্ত্রণে: শ্রী অপূর্ব দাস ও শ্রীমতী জয়া দাস · মালবাজার, জলপাইগুড়ি'
+    },
+    hud: {
+      brandBn: 'অনামিকা ও শুভম',
+      brandEn: 'শুভবিবাহ · ১৪৩৩'
+    },
+    ch1: {
+      tag: '❦ · শুভ আমন্ত্রণ · ❦',
+      eyebrow: 'জলপাইগুড়ির মালবাজার থেকে বাঁকুড়ার বিবড়দা — এক সুতোয় বাঁধা দুটি মন',
+      groom: 'অনামিকা',
+      amp: 'ও',
+      bride: 'শুভম',
+      lead: 'দাস পরিবারের আদরের জ্যেষ্ঠা কন্যা অনামিকার শুভ পরিণয়ের আনন্দঘন মুহূর্ত। শাঁখ-উলুধ্বনি আর সানাইয়ের সুরে আলপনা আঁকা পথে হাতে হাত রেখে নতুন জীবনের শুভারম্ভ।',
+      chip1Label: 'শুভবিবাহ (মালবাজার)',
+      chip1Value: '২৯শে ফাল্গুন (রবিবার) · ১৪ই মার্চ, ২০২৭',
+      chip2Label: 'বধূবরণ ও প্রীতিভোজ',
+      chip2Value: '৪ঠা চৈত্র (শুক্রবার) · ১৯শে মার্চ, ২০২৭'
+    },
+    ch2: {
+      lead: 'শ্রী অপূর্ব দাস ও শ্রীমতী জয়া দাসের জ্যেষ্ঠা কন্যা অনামিকার সাথে শুভমের শুভ পরিণয়ে দুই পরিবারের আনন্দঘন মিলন।',
+      person1Title: 'কল্যাণীয়া অনামিকা দাস',
+      person1Meta: 'পিতা - শ্রী অপূর্ব দাস · মাতা - শ্রীমতী জয়া দাস · বোন - অন্তরা দাস · মালবাজার, জলপাইগুড়ি',
+      person2Title: 'কল্যাণীয় শুভম খাঁ',
+      person2Meta: 'পিতা - স্বর্গীয় শত্রুঘ্ন খাঁ · মাতা - শ্রীযুক্তা সুমিত্রা খাঁ · বোন - শিল্পা খাঁ · বিবড়দা, বাঁকুড়া',
+      holudTitle: 'গায়ে হলুদ ও মঙ্গল শাঁখ',
+      holudMeta: 'কাঁচা হলুদের ছোঁয়া, গাঁদা ফুলের মালা ও ধান-দূর্বার আশীর্বাদে ভোরের উৎসব।'
+    },
+    ch3: {
+      lead: 'গায়ে হলুদ ও শুভবিবাহের পবিত্র লগ্ন থেকে বিবড়দায় বধূবরণের আনন্দসন্ধ্যা।',
+      ev1Desc: 'মঙ্গল ঘট, আলপনা ও প্রিয়জনদের স্নেহের রঙে রাঙা সকাল।',
+      ev2Title: 'শুভবিবাহ (মালবাজার)',
+      ev2Desc: '২৯শে ফাল্গুন, ১৪৩৩ (ইং ১৪ই মার্চ, ২০২৭) রবিবার · পান পাতায় শুভ দৃষ্টি, মালা বদল, সাত পাক ও সিঁদুর দান।',
+      ev3Title: 'বধূবরণ ও প্রীতিভোজ',
+      ev3Desc: '৪ঠা চৈত্র, ১৪৩৩ (ইং ১৯শে মার্চ, ২০২৭) শুক্রবার · সন্ধ্যা ৭ ঘটিকা হইতে (বিবড়দা, বাঁকুড়া)।',
+      ev4Title: 'আপ্যায়ন স্থান',
+      ev4Desc: 'উৎসব ভবন, মালবাজার, জলপাইগুড়ি।'
+    },
+    ch5: {
+      invitation: 'আগামী ২৯শে ফাল্গুন, ১৪৩৩ (১৪ই মার্চ, ২০২৭) রবিবার আমাদের জ্যেষ্ঠা কন্যা কল্যাণীয়া অনামিকার সহিত বিবড়দা নিবাসী কল্যাণীয় শুভম খাঁ-এর শুভবিবাহ সম্পন্ন হইবে। এই পবিত্র লগ্নে নবদম্পতিকে আশীর্বাদ ও শুভেচ্ছা জানাতে আপনার সপরিবার উপস্থিতি একান্তভাবে কামনা করি।',
+      thankYouBody: (name) => `প্রিয় ${name}, অনামিকা ও শুভমের নতুন জীবনের জন্য আপনার স্নেহ-আশীর্বাদ সাদরে গৃহীত হয়েছে। দাস পরিবারের পক্ষ থেকে রইল আন্তরিক কৃতজ্ঞতা ও প্রণাম।`,
+      hostedLabel: 'বিনীত',
+      hostName: 'শ্রী অপূর্ব দাস ও শ্রীমতী জয়া দাস · মালবাজার, জলপাইগুড়ি',
+      venueContactLabel: 'বিবাহ স্থান ও যোগাযোগ',
+      venueAddress: 'উৎসব ভবন, মালবাজার, জলপাইগুড়ি',
+      seal: 'অনামিকা ♥ শুভম',
+      defaultBlessings: [
+        { name: 'বোন অন্তরা ও পরিবার', message: 'দিদি, তোমার ও শুভমদার নতুন পথচলা ভালোবাসা ও হাসিতে ভরে উঠুক। অনেক আদর ও শুভেচ্ছা!' },
+        { name: 'মালবাজার পরিজন', message: 'মালবাজার থেকে বিবড়দা — অনামিকা ও শুভমের শুভ বিবাহে রইল প্রাণভরা আশীর্বাদ!' }
+      ]
+    },
+    toasts: {
+      coupleTap: 'অনামিকা ও শুভম আপনাকে আন্তরিক প্রণাম ও ভালোবাসা জানাচ্ছে 💕'
+    }
+  },
+  en: {
+    pageTitle: 'Anamika & Shubham | Spring 2027 — Wedding Invitation',
+    curtain: {
+      blessing: 'Shree Shree Prajapataye Namah · Spring 2027',
+      groomName: 'Anamika',
+      amp: '&',
+      brideName: 'Shubham',
+      subtitle: 'A Wedding Tale in Rituals & Song',
+      sender: 'With Love From: Sri Apurba Das & Smt. Jaya Das · Malbazar, Jalpaiguri'
+    },
+    hud: {
+      brandBn: 'Anamika & Shubham',
+      brandEn: 'Shubho Bibaho · 2027'
+    },
+    ch1: {
+      tag: '❦ · Wedding Invitation · ❦',
+      eyebrow: 'From Malbazar, Jalpaiguri to Bibarda, Bankura — Two Hearts, One Home',
+      groom: 'Anamika',
+      amp: '&',
+      bride: 'Shubham',
+      lead: 'Celebrating the Das family’s beloved eldest daughter Anamika — stepping hand-in-hand down an Alpona-lit aisle to the melody of conch shells and Shehnai.',
+      chip1Label: 'Shubho Bibaho (Malbazar)',
+      chip1Value: '14th March (Sunday), 2027',
+      chip2Label: 'Bodhuboron',
+      chip2Value: '19th March (Friday), 2027'
+    },
+    ch2: {
+      lead: 'With elders’ blessings, Sri Apurba Das & Smt. Jaya Das joyfully unite their eldest daughter Anamika with Shubham.',
+      person1Title: 'Anamika Das',
+      person1Meta: 'D/o Sri Apurba Das & Smt. Jaya Das · Sister: Antara Das · Malbazar, Jalpaiguri',
+      person2Title: 'Shubham Khan',
+      person2Meta: 'S/o Late Shatrughna Khan & Smt. Sumitra Khan · Sister: Shilpa Khan · Bibarda, Bankura',
+      holudTitle: 'Gaye Holud Morning',
+      holudMeta: 'Fragrant turmeric, marigold garlands, paddy-durba, and joyful conch shells heralding the celebration.'
+    },
+    ch3: {
+      lead: 'From sunlit Gaye Holud and sacred wedding vows in Malbazar to the joyful Bodhuboron reception in Bibarda.',
+      ev1Desc: 'Morning turmeric ritual, Mangal Ghat, and heartfelt blessings.',
+      ev2Title: 'Shubho Bibaho (Malbazar)',
+      ev2Desc: 'Sunday, 14th March 2027 (29th Falgun 1433) — Subho Drishti behind Paan Pata, Saat Paak & Sindoor Daan.',
+      ev3Title: 'Bodhuboron & Pritibhoj',
+      ev3Desc: 'Friday, 19th March 2027 (4th Chaitra 1433) from 7:00 PM — Welcoming the bride in Bibarda, Bankura.',
+      ev4Title: 'Celebration Venue',
+      ev4Desc: 'Utsav Bhavan, MalBazar, Jalpaiguri.'
+    },
+    ch5: {
+      invitation: 'With joy and warmth, Sri Apurba Das & Smt. Jaya Das invite you and your family to bless our eldest daughter Anamika and Shubham as they unite in sacred marriage on Sunday, 14th March 2027 (29th Falgun 1433).',
+      thankYouBody: (name) => `Dear ${name}, thank you for showering Anamika & Shubham with your warm blessings. Heartfelt gratitude from the Das family!`,
+      hostedLabel: 'Hosted By',
+      hostName: 'Sri Apurba Das & Smt. Jaya Das · Malbazar, Jalpaiguri',
+      venueContactLabel: 'Venue & Contact',
+      venueAddress: 'Utsav Bhavan, MalBazar, Jalpaiguri',
+      seal: 'Anamika ♥ Shubham',
+      defaultBlessings: [
+        { name: 'Sister Antara & Family', message: 'May every sunrise of your life together glow with warmth, laughter, and endless love!' },
+        { name: 'Malbazar Loved Ones', message: 'From Malbazar to Bibarda — wishing Anamika & Shubham a lifetime of cherished memories!' }
+      ]
+    },
+    toasts: {
+      coupleTap: 'Anamika & Shubham send you heartfelt gratitude 💕'
+    }
+  }
+};
+
+function mergeLangTree(baseTree, overrideTree = {}) {
+  const result = { ...baseTree };
+  Object.keys(overrideTree).forEach((key) => {
+    const val = overrideTree[key];
+    if (val && typeof val === 'object' && !Array.isArray(val)) {
+      result[key] = { ...(baseTree[key] || {}), ...val };
+    } else {
+      result[key] = val;
+    }
+  });
+  return result;
+}
+
+export function getTranslations(edition = 'groom') {
+  if (edition !== 'bride') return TRANSLATIONS;
+  return {
+    bn: mergeLangTree(TRANSLATIONS.bn, BRIDE_OVERRIDES.bn),
+    en: mergeLangTree(TRANSLATIONS.en, BRIDE_OVERRIDES.en)
+  };
+}

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="bn" data-edition="bride" data-asset-prefix="../">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3b0a14" />
+  <title>অনামিকা ও শুভম | শুভবিবাহ ২০২৭ — আমন্ত্রণ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../src/styles/main.css" />
+</head>
+
+<body>
+  <!-- Fixed Fullscreen 3D Canvas -->
+  <canvas id="wedding-canvas" aria-label="Interactive Bengali Wedding Scene"></canvas>
+
+  <!-- Grand Benarasi Curtain Reveal -->
+  <div id="curtain-overlay" class="curtain-overlay" role="dialog" aria-label="Wedding Curtain Reveal">
+    <div class="curtain-panel curtain-left">
+      <div class="curtain-pleats"></div>
+      <div class="curtain-zari-border"></div>
+      <div class="curtain-tassels"></div>
+    </div>
+
+    <div class="curtain-panel curtain-right">
+      <div class="curtain-pleats"></div>
+      <div class="curtain-zari-border"></div>
+      <div class="curtain-tassels"></div>
+    </div>
+
+    <div class="curtain-valance"></div>
+
+    <div class="curtain-centerpiece" id="curtain-centerpiece">
+      <button id="curtain-lang-btn" class="curtain-lang-btn" type="button" title="Switch Language">EN</button>
+
+      <div class="curtain-cameo">
+        <img src="../assets/couple-mandap.jpg" alt="Anamika and Shubham in Bengali Wedding Attire" />
+      </div>
+
+      <p class="bengali-blessing" data-i18n="curtain.blessing">শ্রীশ্রী প্রজাপতয়ে নমঃ · শুভবিবাহ ২০২৭</p>
+      <h1 class="curtain-title">
+        <span data-i18n="curtain.groomName">অনামিকা</span>
+        <span class="curtain-amp" data-i18n="curtain.amp">ও</span>
+        <span data-i18n="curtain.brideName">শুভম</span>
+      </h1>
+      <p class="curtain-subtitle" data-i18n="curtain.subtitle">সানাইয়ের সুরে ও ছাঁদনাতলায় আমাদের ভালোবাসার গল্প</p>
+      <p class="curtain-sender" data-i18n="curtain.sender">সাদর আমন্ত্রণে: শ্রী অপূর্ব দাস ও শ্রীমতী জয়া দাস · মালবাজার,
+        জলপাইগুড়ি</p>
+
+      <button id="open-curtain-btn" class="open-curtain-btn" type="button">
+        <span data-i18n="curtain.cta">শুভ দৃষ্টি · পর্দা সরান</span>
+        <span class="btn-shine"></span>
+      </button>
+
+      <p class="curtain-hint" data-i18n="curtain.hint">আমাদের পথচলা শুরু করতে ক্লিক করুন</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Chapter Progress -->
+  <header class="top-hud">
+    <div class="brand-badge">
+      <span class="brand-bn" data-i18n="hud.brandBn">অনামিকা ও শুভম</span>
+      <span class="brand-en" data-i18n="hud.brandEn">শুভবিবাহ · ১৪৩৩</span>
+    </div>
+
+    <nav class="chapter-nav" aria-label="Wedding Chapters">
+      <a href="#chapter-1" class="chapter-pill active" data-chapter="0" data-i18n-chapter="0">০১ · শুভারম্ভ</a>
+      <a href="#chapter-2" class="chapter-pill" data-chapter="1" data-i18n-chapter="1">০২ · দুই পরিবার</a>
+      <a href="#chapter-3" class="chapter-pill" data-chapter="2" data-i18n-chapter="2">০৩ · শুভ নির্ঘণ্ট</a>
+      <a href="#chapter-4" class="chapter-pill" data-chapter="3" data-i18n-chapter="3">০৪ · ঐতিহ্যের অ্যালবাম</a>
+      <a href="#chapter-5" class="chapter-pill" data-chapter="4" data-i18n-chapter="4">০৫ · সাদর নিমন্ত্রণ</a>
+    </nav>
+
+    <div class="hud-actions">
+      <span id="mobile-chapter-badge" class="mobile-chapter-badge">০১ · শুভারম্ভ</span>
+      <button id="mobile-card-toggle-btn" class="mobile-card-toggle-btn" type="button" aria-pressed="false"
+        data-i18n="hud.hideCard">
+        কার্ড লুকান
+      </button>
+      <button id="lang-toggle-btn" class="hud-icon-btn lang-btn" type="button" title="Switch to English">
+        <span id="lang-toggle-label">EN</span>
+      </button>
+      <button id="audio-toggle-btn" class="hud-icon-btn" type="button" title="Toggle Bengali Wedding Shehnai"
+        aria-pressed="false">
+        <span id="audio-icon">🔇</span>
+        <span class="hud-btn-label" data-i18n="hud.shehnai">সানাই</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Scrollable Portfolio Chapters -->
+  <main id="portfolio-scroll" class="portfolio-scroll">
+    <!-- Chapter 1: Hero & Subho Drishti -->
+    <section id="chapter-1" class="chapter-section" data-chapter="0">
+      <div class="story-card hero-card">
+        <div class="card-kalka-top" data-i18n="ch1.tag">❦ · শুভ আমন্ত্রণ · ❦</div>
+        <p class="eyebrow" data-i18n="ch1.eyebrow">জলপাইগুড়ির মালবাজার থেকে বাঁকুড়ার বিবড়দা — এক সুতোয় বাঁধা দুটি মন</p>
+        <h2 class="couple-heading">
+          <span data-i18n="ch1.groom">অনামিকা</span>
+          <span class="amp-script" data-i18n="ch1.amp">ও</span>
+          <span data-i18n="ch1.bride">শুভম</span>
+        </h2>
+        <p class="lead-copy" data-i18n="ch1.lead">
+          দাস পরিবারের আদরের জ্যেষ্ঠা কন্যা অনামিকার শুভ পরিণয়ের আনন্দঘন মুহূর্ত। শাঁখ-উলুধ্বনি আর সানাইয়ের সুরে আলপনা আঁকা পথে হাতে
+          হাত রেখে নতুন জীবনের শুভারম্ভ।
+        </p>
+
+        <div class="milestone-grid">
+          <div class="milestone-chip">
+            <span class="chip-label" data-i18n="ch1.chip1Label">শুভবিবাহ (মালবাজার)</span>
+            <span class="chip-value" data-i18n="ch1.chip1Value">২৯শে ফাল্গুন (রবিবার) · ১৪ই মার্চ, ২০২৭</span>
+          </div>
+          <div class="milestone-chip">
+            <span class="chip-label" data-i18n="ch1.chip2Label">বধূবরণ ও প্রীতিভোজ</span>
+            <span class="chip-value" data-i18n="ch1.chip2Value">৪ঠা চৈত্র (শুক্রবার) · ১৯শে মার্চ, ২০২৭</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <button id="start-walk-btn" class="primary-action-btn" type="button" data-i18n="ch1.walkBtn">
+            আমাদের সাথে চলুন ↓
+          </button>
+          <button id="hero-subho-btn" class="secondary-action-btn" type="button" data-i18n="ch1.subhoBtn">
+            শুভ দৃষ্টি দেখুন
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Porichiti & Gaye Holud -->
+    <section id="chapter-2" class="chapter-section" data-chapter="1">
+      <div class="story-card">
+        <div class="card-tag" data-i18n="ch2.tag">পরিচিতি · অধ্যায় ২</div>
+        <h3 data-i18n="ch2.title">দুই ঘর, এক আপন ঠিকানা</h3>
+        <p class="card-text" data-i18n="ch2.lead">
+          শ্রী অপূর্ব দাস ও শ্রীমতী জয়া দাসের জ্যেষ্ঠা কন্যা অনামিকার সাথে শুভমের শুভ পরিণয়ে দুই পরিবারের আনন্দঘন মিলন।
+        </p>
+
+        <div class="story-timeline">
+          <div class="timeline-item">
+            <span class="tl-dot"></span>
+            <div>
+              <strong data-i18n="ch2.person1Title">কল্যাণীয়া অনামিকা দাস</strong>
+              <p data-i18n="ch2.person1Meta">পিতা - শ্রী অপূর্ব দাস · মাতা - শ্রীমতী জয়া দাস · বোন - অন্তরা দাস ·
+                মালবাজার, জলপাইগুড়ি</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="tl-dot"></span>
+            <div>
+              <strong data-i18n="ch2.person2Title">কল্যাণীয় শুভম খাঁ</strong>
+              <p data-i18n="ch2.person2Meta">পিতা - স্বর্গীয় শত্রুঘ্ন খাঁ · মাতা - শ্রীযুক্তা সুমিত্রা খাঁ · বোন -
+                শিল্পা খাঁ · বিবড়দা, বাঁকুড়া</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="tl-dot"></span>
+            <div>
+              <strong data-i18n="ch2.holudTitle">গায়ে হলুদ ও মঙ্গল শাঁখ</strong>
+              <p data-i18n="ch2.holudMeta">কাঁচা হলুদের ছোঁয়া, গাঁদা ফুলের মালা ও ধান-দূর্বার আশীর্বাদে ভোরের উৎসব।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Smaraklipi — Biya & Bodhuboron -->
+    <section id="chapter-3" class="chapter-section" data-chapter="2">
+      <div class="story-card">
+        <div class="card-tag" data-i18n="ch3.tag">স্মারকলিপি · অধ্যায় ৩</div>
+        <h3 data-i18n="ch3.title">মাঙ্গলিক অনুষ্ঠানসূচী</h3>
+        <p class="card-text" data-i18n="ch3.lead">
+          গায়ে হলুদ ও শুভবিবাহের পবিত্র লগ্ন থেকে বিবড়দায় বধূবরণের আনন্দসন্ধ্যা।
+        </p>
+
+        <div class="ceremony-list">
+          <article class="ceremony-item">
+            <div class="ceremony-icon">🌼</div>
+            <div>
+              <h4 data-i18n="ch3.ev1Title">গায়ে হলুদ ও আশীর্বাদ</h4>
+              <p data-i18n="ch3.ev1Desc">মঙ্গল ঘট, আলপনা ও প্রিয়জনদের স্নেহের রঙে রাঙা সকাল।</p>
+            </div>
+          </article>
+          <article class="ceremony-item">
+            <div class="ceremony-icon">🪷</div>
+            <div>
+              <h4 data-i18n="ch3.ev2Title">শুভবিবাহ (মালবাজার)</h4>
+              <p data-i18n="ch3.ev2Desc">২৯শে ফাল্গুন, ১৪৩৩ (ইং ১৪ই মার্চ, ২০২৭) রবিবার · পান পাতায় শুভ দৃষ্টি, মালা
+                বদল, সাত পাক ও সিঁদুর দান।</p>
+            </div>
+          </article>
+          <article class="ceremony-item">
+            <div class="ceremony-icon">🪔</div>
+            <div>
+              <h4 data-i18n="ch3.ev3Title">বধূবরণ ও প্রীতিভোজ</h4>
+              <p data-i18n="ch3.ev3Desc">৪ঠা চৈত্র, ১৪৩৩ (ইং ১৯শে মার্চ, ২০২৭) শুক্রবার · সন্ধ্যা ৭ ঘটিকা হইতে (বিবড়দা,
+                বাঁকুড়া)।</p>
+            </div>
+          </article>
+          <article class="ceremony-item">
+            <div class="ceremony-icon">🏛️</div>
+            <div>
+              <h4 data-i18n="ch3.ev4Title">আপ্যায়ন স্থান</h4>
+              <p>
+                <a class="venue-map-link inline-map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=Utsav+Bhavan+MalBazar+Jalpaiguri"
+                  target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="ch3.ev4Desc">উৎসব ভবন, মালবাজার, জলপাইগুড়ি।</span>
+                  <span class="venue-ext-icon" aria-hidden="true">↗</span>
+                </a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Moments & Bengali Heritage -->
+    <section id="chapter-4" class="chapter-section" data-chapter="3">
+      <div class="story-card">
+        <div class="card-tag" data-i18n="ch4.tag">মুহূর্ত ও ঐতিহ্য · অধ্যায় ৪</div>
+        <h3 data-i18n="ch4.title">বাঙালিয়ানার চিরন্তন রূপ</h3>
+        <p class="card-text" data-i18n="ch4.lead">
+          সাঁঝের প্রদীপ, আকাশে ফানুস আর শোলার টোপর-মুকুটে ধরা আছে আমাদের সবচেয়ে সুন্দর মুহূর্তগুলো।
+        </p>
+
+        <div class="portrait-trio">
+          <figure class="portrait-frame">
+            <img src="../assets/couple-mandap.jpg" alt="Anamika and Shubham at the Mandap" loading="lazy" />
+            <figcaption data-i18n="ch4.cap1">ছাঁদনাতলায়</figcaption>
+          </figure>
+          <figure class="portrait-frame">
+            <img src="../assets/couple-gaye-holud.jpg" alt="Gaye Holud Turmeric Ceremony" loading="lazy" />
+            <figcaption data-i18n="ch4.cap2">গায়ে হলুদ</figcaption>
+          </figure>
+          <figure class="portrait-frame">
+            <img src="../assets/couple-subho-drishti.jpg" alt="Subho Drishti behind Paan Pata" loading="lazy" />
+            <figcaption data-i18n="ch4.cap3">শুভ দৃষ্টি</figcaption>
+          </figure>
+          <figure class="portrait-frame">
+            <img src="../assets/couple-saat-paak.jpg" alt="Saat Paak around Yajna Kunda" loading="lazy" />
+            <figcaption data-i18n="ch4.cap4">সাত পাক ও যজ্ঞ</figcaption>
+          </figure>
+          <figure class="portrait-frame">
+            <img src="../assets/couple-sindoor.jpg" alt="Sindoor Daan Moment" loading="lazy" />
+            <figcaption data-i18n="ch4.cap5">সিঁদুর দান</figcaption>
+          </figure>
+          <figure class="portrait-frame">
+            <img src="../assets/couple-bou-bhaat.jpg" alt="Bou Bhaat Reception in Golden Saree and Maroon Blazer"
+              loading="lazy" />
+            <figcaption data-i18n="ch4.cap6">বধূবরণ</figcaption>
+          </figure>
+        </div>
+
+        <div class="motif-gallery">
+          <div class="motif-card">
+            <span class="motif-emoji">👑</span>
+            <h4 data-i18n="ch4.m1Title">টোপর ও মুকুট</h4>
+            <p data-i18n="ch4.m1Desc">শোলার সূক্ষ্ম কারুকাজে তৈরি বর-কনের চিরন্তন শিরোভূষণ।</p>
+          </div>
+          <div class="motif-card">
+            <span class="motif-emoji">🌿</span>
+            <h4 data-i18n="ch4.m2Title">পান পাতা</h4>
+            <p data-i18n="ch4.m2Desc">সবুজ পান পাতা সরিয়ে লজ্জাবনত প্রথম চাওয়া — শুভ দৃষ্টি।</p>
+          </div>
+          <div class="motif-card">
+            <span class="motif-emoji">🐚</span>
+            <h4 data-i18n="ch4.m3Title">শাঁখা ও পলা</h4>
+            <p data-i18n="ch4.m3Desc">রক্তিম বেনারসির ভাঁজে শাঁখা-পলা আর ঐতিহ্যের সোনার গয়না।</p>
+          </div>
+          <div class="motif-card">
+            <span class="motif-emoji">🎨</span>
+            <h4 data-i18n="ch4.m4Title">আলপনা ও কুলো</h4>
+            <p data-i18n="ch4.m4Desc">চালের গুঁড়োর আলপনা আর মঙ্গল কুলোয় নতুন বধূর গৃহপ্রবেশ।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Sobinoy Nibedon, Venue & Ashirbad Wall -->
+    <section id="chapter-5" class="chapter-section" data-chapter="4">
+      <div class="story-card">
+        <div class="card-tag" data-i18n="ch5.tag">সবিনয় নিবেদন · অধ্যায় ৫</div>
+        <h3 data-i18n="ch5.title">আপনার সাদর উপস্থিতি কামনা করি</h3>
+        <p class="card-text" data-i18n="ch5.invitation">
+          আগামী ২৯শে ফাল্গুন, ১৪৩৩ (১৪ই মার্চ, ২০২৭) রবিবার আমাদের জ্যেষ্ঠা কন্যা কল্যাণীয়া অনামিকার সহিত বিবড়দা নিবাসী
+          কল্যাণীয় শুভম খাঁ-এর শুভবিবাহ সম্পন্ন হইবে। এই পবিত্র লগ্নে নবদম্পতিকে আশীর্বাদ ও শুভেচ্ছা জানাতে আপনার সপরিবার
+          উপস্থিতি একান্তভাবে কামনা করি।
+        </p>
+
+        <form id="blessing-form" class="blessing-form" action="https://formspree.io/f/xjyrjkaj" method="POST">
+          <input type="hidden" name="_subject" value="Bride-Side Wedding Blessing (Mistu) for Anamika & Shubham" />
+          <div class="form-row">
+            <input id="guest-name" name="name" type="text" data-i18n-placeholder="ch5.namePlaceholder"
+              placeholder="আপনার নাম (যেমন: দাদা, মাসি, বন্ধু)" maxlength="40" required />
+          </div>
+          <div class="form-row">
+            <textarea id="guest-message" name="message" rows="2" data-i18n-placeholder="ch5.msgPlaceholder"
+              placeholder="নবদম্পতির জন্য আপনার স্নেহ-আশীর্বাদ লিখুন..." maxlength="160" required></textarea>
+          </div>
+          <button id="blessing-submit-btn" type="submit" class="primary-action-btn full-width"
+            data-i18n="ch5.submitBtn">
+            আশীর্বাদ ও পুষ্প বৃষ্টি পাঠান 🌸
+          </button>
+        </form>
+
+        <div id="blessing-thank-you" class="blessing-thank-you" role="status" aria-live="polite" hidden>
+          <div class="thank-you-icon" aria-hidden="true">🌸</div>
+          <h4 id="blessing-thank-title" data-i18n="ch5.thankYouTitle">আন্তরিক ধন্যবাদ ও প্রণাম 🙏</h4>
+          <p id="blessing-thank-text"></p>
+          <button id="send-another-blessing-btn" class="thank-you-reset-btn" type="button"
+            data-i18n="ch5.sendAnotherBtn">
+            আরেকটি শুভেচ্ছা লিখুন
+          </button>
+        </div>
+
+        <div id="blessings-wall" class="blessings-wall" aria-live="polite"></div>
+
+        <div class="venue-footer">
+          <div class="venue-details">
+            <div class="venue-block">
+              <span class="venue-label" data-i18n="ch5.hostedLabel">বিনীত</span>
+              <p class="venue-host" data-i18n="ch5.hostName">শ্রী অপূর্ব দাস ও শ্রীমতী জয়া দাস · মালবাজার, জলপাইগুড়ি</p>
+            </div>
+
+            <div class="venue-block">
+              <span class="venue-label" data-i18n="ch5.venueContactLabel">বিবাহ স্থান ও যোগাযোগ</span>
+              <a class="venue-map-link"
+                href="https://www.google.com/maps/search/?api=1&query=Utsav+Bhavan+MalBazar+Jalpaiguri" target="_blank"
+                rel="noopener noreferrer">
+                <span data-i18n="ch5.venueAddress">উৎসব ভবন, মালবাজার, জলপাইগুড়ি</span>
+                <span class="venue-ext-icon" aria-hidden="true">↗</span>
+              </a>
+              <p class="venue-contact-line">
+                <span class="venue-mob-prefix"><span data-i18n="ch5.mobPrefix">মো:</span></span>
+                <a class="venue-tel-link" href="tel:+917844091298">7844091298</a>
+              </p>
+            </div>
+          </div>
+          <div class="monogram-seal" data-i18n="ch5.seal">অনামিকা ♥ শুভম</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Interactive 3D Control Dock -->
+  <aside class="control-dock" aria-label="Wedding Controls">
+    <button id="toggle-autowalk-btn" class="dock-btn" type="button" aria-pressed="false">
+      <span>🚶‍♂️</span>
+      <span id="autowalk-label" data-i18n="dock.autoWalk">স্বয়ংক্রিয় হাঁটা</span>
+    </button>
+    <button id="petal-burst-btn" class="dock-btn" type="button">
+      <span>🌸</span>
+      <span data-i18n="dock.petals">পুষ্প বৃষ্টি</span>
+    </button>
+    <button id="subho-drishti-btn" class="dock-btn" type="button">
+      <span>🌿</span>
+      <span data-i18n="dock.subho">শুভ দৃষ্টি</span>
+    </button>
+    <button id="saat-paak-btn" class="dock-btn" type="button">
+      <span>💫</span>
+      <span data-i18n="dock.saatPaak">সাত পাক</span>
+    </button>
+    <button id="toggle-curtain-btn" class="dock-btn" type="button">
+      <span>🎭</span>
+      <span data-i18n="dock.curtain">পর্দা</span>
+    </button>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="ritual-toast" class="ritual-toast" role="status" aria-live="polite"></div>
+
+  <!-- Chapter IV Portrait Lightbox Modal -->
+  <div id="portrait-lightbox" class="portrait-lightbox" role="dialog" aria-modal="true"
+    aria-labelledby="lightbox-caption" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <button id="lightbox-close-btn" class="lightbox-close-btn" type="button" aria-label="Close enlarged photo">
+        ✕
+      </button>
+      <button id="lightbox-prev-btn" class="lightbox-nav-btn lightbox-prev" type="button" aria-label="Previous photo">
+        ‹
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-image" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button id="lightbox-next-btn" class="lightbox-nav-btn lightbox-next" type="button" aria-label="Next photo">
+        ›
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="../src/main.js"></script>
+</body>
+
+</html>

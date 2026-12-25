@@ -112,7 +112,7 @@ function createFloralPillar() {
  * Builds the 5-chapter Bengali Wedding Walkway, Alpona Mandalas,
  * Floral Mandap Arches, Flickering Diyas, and Floating Sky Lanterns.
  */
-export function createBengaliEnvironment(scene) {
+export function createBengaliEnvironment(scene, assetPrefix = '') {
   const envGroup = new THREE.Group();
 
   // Floor & Ground
@@ -274,12 +274,12 @@ export function createBengaliEnvironment(scene) {
     envGroup.add(stand);
   }
 
-  addPortraitStand('assets/couple-mandap.jpg', 2.35, -21, -0.38, 0.67);
-  addPortraitStand('assets/couple-gaye-holud.jpg', -2.35, -12, 0.38, 0.67);
-  addPortraitStand('assets/couple-subho-drishti.jpg', 2.35, -1.5, -0.38, 1.33);
-  addPortraitStand('assets/couple-saat-paak.jpg', -2.35, 1.5, 0.38, 1.33);
-  addPortraitStand('assets/couple-sindoor.jpg', 2.35, 12, -0.38, 1.0);
-  addPortraitStand('assets/couple-bou-bhaat.jpg', -2.35, 14.5, 0.38, 0.67);
+  addPortraitStand(`${assetPrefix}assets/couple-mandap.jpg`, 2.35, -21, -0.38, 0.67);
+  addPortraitStand(`${assetPrefix}assets/couple-gaye-holud.jpg`, -2.35, -12, 0.38, 0.67);
+  addPortraitStand(`${assetPrefix}assets/couple-subho-drishti.jpg`, 2.35, -1.5, -0.38, 1.33);
+  addPortraitStand(`${assetPrefix}assets/couple-saat-paak.jpg`, -2.35, 1.5, 0.38, 1.33);
+  addPortraitStand(`${assetPrefix}assets/couple-sindoor.jpg`, 2.35, 12, -0.38, 1.0);
+  addPortraitStand(`${assetPrefix}assets/couple-bou-bhaat.jpg`, -2.35, 14.5, 0.38, 0.67);
 
   // Chapter palette targets for smooth mood transitions
   const chapterThemes = [

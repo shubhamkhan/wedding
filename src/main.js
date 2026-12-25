@@ -8,7 +8,14 @@ import { createBengaliCouple, loadRiggedGLBCouple } from './scene/couple.js';
 import { createBengaliEnvironment } from './scene/environment.js';
 import { createWeddingParticles } from './scene/particles.js';
 import { createWeddingAudio } from './audio/weddingAudio.js';
-import { TRANSLATIONS } from './i18n/translations.js';
+import { getTranslations } from './i18n/translations.js';
+
+const isBrideEdition =
+  document.documentElement.dataset.edition === 'bride' ||
+  /\/mistu\/?$/i.test(window.location.pathname);
+const assetPrefix =
+  document.documentElement.dataset.assetPrefix ?? (isBrideEdition ? '../' : '');
+const TRANSLATIONS = getTranslations(isBrideEdition ? 'bride' : 'groom');
 
 // =========================================================
 // SCENE, CAMERA, STUDIO ENVIRONMENT & POST-PROCESSING
@@ -75,17 +82,20 @@ scene.add(lowerDressFillLight);
 // =========================================================
 // WORLD, COUPLE, PARTICLES & AUDIO
 // =========================================================
-const environment = createBengaliEnvironment(scene);
+const environment = createBengaliEnvironment(scene, assetPrefix);
 let couple = createBengaliCouple();
 couple.root.position.set(0, 0, -24);
 scene.add(couple.root);
 
 // Optional plug-and-play external rigged .glb characters via public/models/manifest.json
-fetch('models/manifest.json')
+fetch(`${assetPrefix}models/manifest.json`)
   .then((r) => (r.ok ? r.json() : null))
   .then(async (manifest) => {
     if (manifest && manifest.useExternalGLB && manifest.groom && manifest.bride) {
-      const glbCouple = await loadRiggedGLBCouple(manifest.groom, manifest.bride);
+      const glbCouple = await loadRiggedGLBCouple(
+        `${assetPrefix}${manifest.groom}`,
+        `${assetPrefix}${manifest.bride}`
+      );
       glbCouple.root.position.copy(couple.root.position);
       scene.remove(couple.root);
       couple = glbCouple;
@@ -345,7 +355,9 @@ window.addEventListener('pointerup', (e) => {
 // =========================================================
 // ASHIRBAD BLESSINGS WALL (LOCAL STORAGE)
 // =========================================================
-const STORAGE_KEY = 'shubham_anamika_blessings_v1';
+const STORAGE_KEY = isBrideEdition
+  ? 'shubham_anamika_blessings_mistu_v1'
+  : 'shubham_anamika_blessings_v1';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjyrjkaj';
 
 const blessingForm = document.getElementById('blessing-form');
@@ -487,7 +499,8 @@ blessingForm.addEventListener('submit', async (e) => {
         name,
         message,
         language: currentLang,
-        _subject: `Wedding Ashirbad from ${name}`
+        edition: isBrideEdition ? 'bride (mistu)' : 'groom',
+        _subject: `${isBrideEdition ? 'Bride-Side (Mistu)' : 'Groom-Side'} Wedding Ashirbad from ${name}`
       })
     });
 
