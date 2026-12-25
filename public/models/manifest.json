@@ -1,0 +1,5 @@
+{
+  "useExternalGLB": false,
+  "groom": "models/groom.glb",
+  "bride": "models/bride.glb"
+}
